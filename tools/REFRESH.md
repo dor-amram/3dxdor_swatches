@@ -31,6 +31,8 @@ Hub (private Claude artifact, read with the ArtifactData tool): https://claude.a
 | `tools/calc.js` | Remaining-filament calculation shared with the Hub |
 | `tools/hex_overrides.json` | Approved colour codes with source URLs (legacy; new approved colours go into the Hub) |
 
+**Availability (in `swatch_gen.js`; Hub roll statuses since 2026-11-29: awaiting, sealed, opened, open, finished, unknown):** a roll counts as available if it is `open` (in use), `opened` (opened, set aside) or `sealed`. **In stock** = at least one sealed roll, or available net ≥ 200 g. **Limited** = no sealed roll and available net < 200 g (net from `calc.js`: last weigh-in minus tare for open/opened rolls). **On order** = no available roll but at least one `awaiting`. `finished` and `unknown` (can't be located) rolls never count; an item with nothing else is not shown.
+
 **Colour precedence (in `swatch_gen.js`):** the Hub is the source of truth when it records where a colour came from. Hub `hex_src` maker / measured / third-party → used, labelled "product data". `manual` (Dor's own pick) → used, labelled approximate. `sheet`, `name` or empty → the matcher's result (SpoolmanDB / Bambu Studio / overrides). New approved research results are written into the Hub (`hex`, `hex_src`, `hex_ref`), not only into `hex_overrides.json`.
 | `tools/he.json` | Hebrew colour names, finish labels and material labels |
 | `tools/diff.py` | Change summary between published and new data |

@@ -12,7 +12,9 @@ for(const kind of ['fdm','resin']) for(const f of fs.readdirSync('live/'+kind).s
   const color=kind==='resin'?(it.sub||''):(it.color||''); const sub=kind==='resin'?'':(it.sub||'');
   const label=[it.type,sub,color].join(' ');
   if(EXCL.test(sub)||EXCL.test(color)||EXCL.test(it.type||'')||it.type==='CLN'||it.type==='PVA'||!color){ drop.push([id,label,'excluded']); continue; }
-  const rolls=it.rolls||[]; const live=rolls.filter(r=>r.status==='open'||r.status==='sealed'); const aw=rolls.some(r=>r.status==='awaiting');
+  // Hub roll statuses (2026-11-29): awaiting, sealed, opened (set aside), open (in use), finished, unknown (can't be located).
+  // Available = open + opened + sealed. 'unknown' and 'finished' never count; 'awaiting' only makes an item "On order".
+  const rolls=it.rolls||[]; const live=rolls.filter(r=>r.status==='open'||r.status==='opened'||r.status==='sealed'); const aw=rolls.some(r=>r.status==='awaiting');
   let net=0; live.forEach(r=>{ const v=Calc.remN(r); if(typeof v==='number') net+=v; });
   let avail = live.length ? (net<200 && !live.some(r=>r.status==='sealed') ? 'limited':'in') : (aw?'order':null);
   if(!avail){ drop.push([id,label,'finished']); continue; }
